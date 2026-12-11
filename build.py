@@ -458,7 +458,7 @@ def home():
       <div class="ggb-text">
         <p class="eyebrow"><span class="ggb-new">New</span> Going global &nbsp;/&nbsp; Weingartner Advisory\u2013House of Lions</p>
         <h2 id="ggb-title">German precision. Indian <em>storytelling.</em></h2>
-        <p class="ggb-sub">Hey European brands, we are your smartest way into India, timed with the India\u2013EU trade deal.</p>
+        <p class="ggb-sub">Providing a reliable pathway to expand your brand\u2019s presence in international markets: Europe for Indian brands and India for European brands.</p>
       </div>
       <span class="ggb-cta">Explore <span class="arr" aria-hidden="true">&#8599;</span></span>
     </a>
@@ -832,7 +832,7 @@ GG_BODY = """
     <p class="eyebrow rise">Going global &nbsp;/&nbsp; {jv}</p>
     <h1 class="rise d1">German precision. Indian <em>storytelling.</em></h1>
     <div class="ph-copy rise d2">
-      <p>Hey European brands, we are your smartest way into India.</p>
+      <p>Providing a reliable pathway to expand your brand\u2019s presence in international markets: Europe for Indian brands and India for European brands.</p>
       <div class="actions"><a class="btn btn-primary" href="contact.html">Start the conversation <span class="arr" aria-hidden="true">&#8599;</span></a><a class="link-arrow" href="#partners">Meet the partners <span class="arr down" aria-hidden="true">&#8595;</span></a></div>
     </div>
     <div class="gg-route rise d3" aria-hidden="true"><span>Munich</span><i></i><span>Gurugram</span></div>
