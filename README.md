@@ -1,32 +1,33 @@
 # House of Lions website
 
-Sample redesign of [houseoflions.in](https://www.houseoflions.in): a static, five-page site (Home, About, Solutions, Insights, Contact) with no build tools needed to host it.
+The live site is https://houseoflions.in. It is a static site hosted free on GitHub Pages from the `main` branch. Any change pushed here goes live in about a minute.
 
-## Run it locally
+## Pages
 
-Open `index.html` in a browser, or serve the folder:
-
-```
-python3 -m http.server 8000
-```
-
-## Publish on GitHub Pages
-
-Repository **Settings → Pages → Deploy from a branch → `main` / root**. The site is live at `https://<username>.github.io/<repo>/` within a minute or two. Point `houseoflions.in` at it later by adding a `CNAME` file.
+Home, About, Solutions, Work, Insights (three articles), Going global (Weingartner Advisory–House of Lions) and Contact.
 
 ## Editing
 
-The pages are generated from `build.py`, which holds all copy, case studies, capabilities, testimonials and team details in one place. Edit it, then run:
+All the text lives in `build.py`: headlines, services, case studies, mentors, the Going global page and contact details. Edit it, then run:
 
 ```
 python3 build.py
+git add -A && git commit -m "what changed" && git push
 ```
 
-Styles live in `assets/style.css`, behaviour (menu, the hero lion, filters, form) in `assets/main.js`.
+- Design is in `assets/style.css`, behaviour in `assets/main.js`.
+- After changing CSS or JS, raise `V = "..."` at the top of `build.py` by one, so browsers load the new version.
+- Images: `assets/img` (studio photos), `assets/work` (client creatives and lion art), `assets/logos` (client logos; a `-white` version of each is there for dark backgrounds), `assets/global` (partner portraits), `assets/video`.
+- Article text: `content/blogs/`.
 
-## Before launch
+## Domain and email
 
-- Connect the contact form to a backend (Formspree, Netlify Forms or HubSpot). It currently validates and shows a thank-you message but does not send anything.
-- Replace the case-study artwork with real project photography where available, and add outcome figures the clients have approved.
-- The six Perspectives essays are proposed topics; write or swap them before going live.
-- Confirm testimonial wording, mentor bios and office locations with the people named.
+houseoflions.in is registered and managed at GoDaddy (My Products → houseoflions.in → DNS). Each change asks for a code texted to the phone ending 16361.
+
+- A records for @: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+- CNAME www: iavnish0113.github.io
+- Email records, which must stay as they are: MX smtp.secureserver.net (10) and mailstore1.secureserver.net (20), TXT `v=spf1 include:secureserver.net -all`, CNAME email → email.secureserver.net, SRV _autodiscover._tcp → autodiscover.secureserver.net (10, 1, 443).
+
+## Contact form
+
+The form sends to amit@houseoflions.in through FormSubmit, a free service. If it is down, the form offers the visitor a ready-written email instead.
