@@ -868,3 +868,42 @@ a.feat:hover .feat-media img { transform: scale(1.04); }
 @media (max-width: 640px) { .article-art { aspect-ratio: 4 / 3; } }
 .article-body { max-width: 68ch; margin-inline: auto; padding-bottom: clamp(64px, 8vw, 120px); display: grid; gap: 1.3em; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.7; color: var(--ink); }
 .article-body p:first-child { font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.25; color: var(--ink); }
+
+/* ===================== v7: Going global (Weingartner Advisory–House of Lions) ===================== */
+.gg-hero .ph-copy p:first-child { font-family: var(--f-display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+.gg-hero .ph-copy .actions { margin-top: 12px; }
+.gg-route { grid-column: 8 / span 5; align-self: end; display: flex; align-items: center; gap: 16px; font: 500 13px var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.gg-route i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--ink) 0 50%, var(--moss) 50% 100%); position: relative; }
+.gg-route i::before, .gg-route i::after { content: ""; position: absolute; top: -4px; width: 9px; height: 9px; border-radius: 50%; }
+.gg-route i::before { left: 0; background: var(--ink); }
+.gg-route i::after { right: 0; background: var(--moss); }
+@media (max-width: 960px) { .gg-route { grid-column: 1 / -1; max-width: 420px; } }
+
+.gg-reasons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(239,234,226,.4); }
+.gg-reasons li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; row-gap: 10px; align-content: start; padding: clamp(28px, 3vw, 44px) clamp(20px, 3vw, 48px) clamp(28px, 3vw, 44px) 0; border-bottom: 1px solid rgba(239,234,226,.16); }
+.gg-reasons li:nth-child(even) { padding-left: clamp(20px, 3vw, 48px); border-left: 1px solid rgba(239,234,226,.16); }
+.gg-reasons li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gg-reasons .n { grid-row: span 2; font-family: var(--f-display); font-style: italic; font-size: 40px; line-height: 1; color: var(--marigold); }
+.gg-reasons h3 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05; letter-spacing: -0.01em; }
+.gg-reasons p { color: var(--bone-dim, rgba(239,234,226,.75)); font-size: 16.5px; line-height: 1.6; max-width: 52ch; }
+@media (max-width: 860px) { .gg-reasons { grid-template-columns: 1fr; } .gg-reasons li, .gg-reasons li:nth-child(even) { padding-left: 0; border-left: 0; } .gg-reasons li { grid-template-columns: 48px minmax(0, 1fr); } .gg-reasons .n { font-size: 32px; } }
+
+.gg-about { row-gap: 32px; align-items: start; }
+.gg-about-head { grid-column: 1 / span 5; display: grid; gap: 20px; }
+.gg-about-copy { grid-column: 7 / span 6; display: grid; gap: 1.1em; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
+.gg-about-copy .gg-lede { font-family: var(--f-display); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; color: var(--ink); }
+@media (min-width: 961px) { .gg-about-head { position: sticky; top: 120px; } }
+@media (max-width: 960px) { .gg-about-head, .gg-about-copy { grid-column: 1 / -1; } }
+
+.partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px); }
+.partner { display: grid; gap: 22px; align-content: start; }
+.partner .pt-photo { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--sage); }
+.partner .pt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.partner .pt-text { display: grid; gap: 10px; }
+.partner .pt-base { font: 500 12px var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.partner h3 { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.015em; }
+.partner .role { font-size: 14.5px; color: var(--moss); font-weight: 500; line-height: 1.5; }
+.partner .pt-lede { font-family: var(--f-display); font-size: clamp(22px, 1.9vw, 27px); line-height: 1.25; color: var(--ink); margin-top: 8px; }
+.partner .pt-bio { display: grid; gap: .9em; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+@media (max-width: 900px) { .partners { grid-template-columns: 1fr; } .partner .pt-photo { max-width: 520px; } }
+.nav-links a { white-space: nowrap; }

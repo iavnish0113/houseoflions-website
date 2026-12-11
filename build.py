@@ -7,14 +7,14 @@
 import json, math, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "17"  # bump to bust browser caches after CSS/JS changes
+V = "18"  # bump to bust browser caches after CSS/JS changes
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..700&display=swap">')
 
 NAV = [("about.html", "About", "about"), ("solutions.html", "Solutions", "solutions"), ("work.html", "Work", "work"),
-       ("insights.html", "Insights", "insights"), ("contact.html", "Contact", "contact")]
+       ("insights.html", "Insights", "insights"), ("going-global.html", "Going global", "global"), ("contact.html", "Contact", "contact")]
 
 EMAIL = "amit@houseoflions.in"
 PHONE = "+91 88829 77667"
@@ -772,6 +772,110 @@ def contact():
     return page("contact", "Contact House of Lions", "Contact House of Lions: amit@houseoflions.in, +91 88829 77667. VI John Tower, Udyog Vihar, Gurugram.", body, "contact")
 
 
+# ---------- GOING GLOBAL (Weingartner Advisory–House of Lions) ----------
+JV = "Weingartner Advisory–House of Lions"
+GG_REASONS = [
+    ("Timed with the India–EU trade deal", "We’re launching as the India–EU trade deal opens India wider to European brands."),
+    ("Two sides, one team", "Weingartner Advisory brings the European business view. House of Lions brings Indian brand and communication expertise."),
+    ("Global agency experience", "Our creative and strategy leadership has worked at Intel, Wunderman, McCann Erickson and Dentsu, and on brands like Nestlé, Microsoft, Honda, GSK, Canon and the WHO."),
+    ("India is many markets", "Languages, regions and tastes change every few hundred kilometres. We know how to speak to each one."),
+    ("India, done right", "We help mid-size European brands choose India and prepare to enter it."),
+    ("One partner from start to scale", "Entry strategy, positioning, launch campaigns and ongoing communication all sit under one roof."),
+    ("A cost edge", "For European brands, we are a one-stop shop for outsourced creative production: brand manual to website, social media to print collateral, reels to corporate videos."),
+]
+GG_PARTNERS = [
+    dict(key="markus", name="Markus Weingartner", photo="assets/global/markus-weingartner.jpg",
+         role="Founder, Weingartner Advisory &middot; Partner, " + JV, base="Munich",
+         lede="A senior communications executive focused on the intersection of corporate decision-making and public affairs.",
+         bio=["He founded Weingartner Advisory in Munich in April 2026, following a 26-year career at Intel. In his final eight years, he led communications across EMEA.",
+              "He oversaw external and employee communications across 14 markets, serving an internal audience of approximately 20,000. He held full budget responsibility and led a team that experienced no attrition for six years. He developed the messaging framework for Intel’s European investment programme, valued at more than €80 billion. He also served as lead spokesperson to Bloomberg, the FT and dpa for a €33 billion German flagship project, helping to build public support for a €10 billion federal incentive.",
+              "Trained as an engineer (Diplom-Ingenieur), he is equally comfortable working with engineering teams and with legal and policy professionals. He has advised C-suite executives on reputation in regulated markets where technology raises national security concerns. Over more than two decades, he has also selected and directed leading agencies, including Teneo, FGS and Brunswick.",
+              "At " + JV + ", he brings this European boardroom judgment to brands expanding into India."]),
+    dict(key="amit", name="Amit Shankar", photo="assets/global/amit-shankar.jpg",
+         role="Founder, House of Lions &middot; Partner, " + JV, base="Gurugram",
+         lede="India’s leading brand consultant, master storyteller and socio-political analyst.",
+         bio=["Amit Shankar developed his communications expertise in some of the world’s most demanding creative environments. An award-winning creative director, he has worked with global agency networks, including Wunderman, McCann Erickson and Dentsu. He has led projects for brands such as Nestlé, Microsoft, Honda, Canon, Cisco, GSK and the World Health Organisation.",
+              "He understands the discipline required to uphold global brand guidelines and the need to adapt messaging across markets and cultures. For Amit, words carry considerable weight, and storytelling is a serious responsibility. Effective stories do more than promote products: they can influence perspectives and, over time, contribute to societal change.",
+              "As founder of House of Lions, he provides innovative communications solutions to clients across sectors, including real estate, healthcare, beauty and wellness, and five-star hospitality. He is also a bestselling author whose literary works have represented Indian literature at the Frankfurt and Beijing book fairs. A socio-political commentator, he regularly speaks at leading management schools and design colleges, where he teaches communication, design and advertising.",
+              "Today, he brings this breadth of experience to " + JV + ", helping European brands develop communication that resonates and makes a meaningful impact."]),
+]
+
+GG_PARTNER_TPL = """<article class="partner" id="{key}">
+      <div class="pt-photo ph"><img src="{photo}" alt="{name}" width="900" height="1125" loading="lazy" decoding="async"></div>
+      <div class="pt-text">
+        <p class="pt-base">{base}</p>
+        <h3>{name}</h3>
+        <p class="role">{role}</p>
+        <p class="pt-lede">{lede}</p>
+        <div class="pt-bio">{bio}</div>
+      </div>
+    </article>"""
+
+GG_BODY = """
+<section class="page-hero gg-hero">
+  <div class="wrap grid">
+    <p class="eyebrow rise">Going global &nbsp;/&nbsp; {jv}</p>
+    <h1 class="rise d1">German precision. Indian <em>storytelling.</em></h1>
+    <div class="ph-copy rise d2">
+      <p>Hey European brands, we are your smartest way into India.</p>
+      <div class="actions"><a class="btn btn-primary" href="contact.html">Start the conversation <span class="arr" aria-hidden="true">&#8599;</span></a><a class="link-arrow" href="#partners">Meet the partners <span class="arr down" aria-hidden="true">&#8595;</span></a></div>
+    </div>
+    <div class="gg-route rise d3" aria-hidden="true"><span>Munich</span><i></i><span>Gurugram</span></div>
+  </div>
+</section>
+
+<section class="band band-ink section" aria-labelledby="gg-why-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div style="grid-column:1/span 9;display:grid;gap:20px"><p class="eyebrow">Why {jv}</p><h2 id="gg-why-title" class="d-xl">Why <em>us?</em></h2></div>
+    </div>
+    <ol class="gg-reasons">{reasons}</ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="gg-about-title">
+  <div class="wrap grid gg-about">
+    <div class="gg-about-head"><p class="eyebrow">About the collaboration</p><h2 id="gg-about-title" class="d-l">One country. <em>Many markets.</em></h2></div>
+    <div class="gg-about-copy">
+      <p class="gg-lede">India is one of the world’s most compelling growth markets, and the new India–EU trade agreement has made it more accessible. Yet many European brands struggle to succeed there, because they approach India as a single market rather than a diverse country of many distinct markets.</p>
+      <p>{jv} addresses this challenge. Weingartner Advisory contributes European business discipline, market insight and a strong understanding of how your business operates. House of Lions brings decades of global agency experience and an in-depth understanding of Indian consumers, languages and culture.</p>
+      <p>Together, we help mid-size European brands enter India, and Indian brands enter Europe, with an effective strategy and a compelling narrative that resonates with buyers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band band-paper" id="partners" aria-labelledby="gg-p-title">
+  <div class="wrap">
+    <div class="sec-head"><div style="grid-column:1/span 8;display:grid;gap:20px"><p class="eyebrow">The partners</p><h2 id="gg-p-title" class="d-xl">Two sides, <em>one team.</em></h2></div></div>
+    <div class="partners">{partners}</div>
+  </div>
+</section>
+
+<section class="band band-ink closing" aria-labelledby="gg-close-title">
+  <div class="wrap grid">
+    <div class="closing-left">
+      <p class="eyebrow">India, done right</p>
+      <h2 id="gg-close-title">Ready for <em>India?</em></h2>
+    </div>
+    <div class="closing-right">
+      <p>Tell us about your brand and where you want to grow. We’ll come back with a clear first step.</p>
+      <p class="phone"><a href="mailto:{email}" style="color:inherit;text-decoration:none">{email}</a></p>
+      <div class="dl-row"><a class="btn" href="contact.html">Start the conversation <span class="arr" aria-hidden="true">&#8599;</span></a><a class="link-arrow" href="tel:{consult_tel}">{consult} <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def going_global():
+    reasons = "".join('<li><span class="n">%02d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, t, d) for i, (t, d) in enumerate(GG_REASONS))
+    partners = "".join(GG_PARTNER_TPL.format(bio="".join("<p>%s</p>" % x for x in pp["bio"]), **{k: v for k, v in pp.items() if k != "bio"}) for pp in GG_PARTNERS)
+    body = GG_BODY.format(jv=JV, reasons=reasons, partners=partners, email=EMAIL, consult=CONSULT, consult_tel=CONSULT_TEL)
+    return page("going-global", "Going global: " + JV,
+                "German precision. Indian storytelling. Weingartner Advisory and House of Lions help mid-size European brands enter India, timed with the India–EU trade deal.",
+                body, "global")
+
+
 LDJSON = ('<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": "House of Lions",
     "description": "Integrated brand and communication consultancy: personal branding, branding, social media, performance marketing and public relations.",
@@ -786,7 +890,7 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect wi
            '<text x="32" y="42" font-family="Georgia,serif" font-size="24" text-anchor="middle" fill="#F0ECE4">HOL</text></svg>')
 
 PAGES = {"index.html": home, "about.html": about, "solutions.html": solutions, "work.html": work,
-         "insights.html": insights, "contact.html": contact}
+         "insights.html": insights, "going-global.html": going_global, "contact.html": contact}
 
 
 def main():
