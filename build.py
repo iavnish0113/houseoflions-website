@@ -7,7 +7,7 @@
 import json, math, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "18"  # bump to bust browser caches after CSS/JS changes
+V = "19"  # bump to bust browser caches after CSS/JS changes
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -451,6 +451,20 @@ def home():
   </div>
 </section>
 
+<section class="gg-banner" aria-labelledby="ggb-title">
+  <div class="wrap">
+    <a class="ggb-card" href="going-global.html">
+      <div class="ggb-faces" aria-hidden="true"><img src="assets/global/markus-weingartner.jpg" alt="" loading="lazy"><img src="assets/global/amit-shankar.jpg" alt="" loading="lazy"></div>
+      <div class="ggb-text">
+        <p class="eyebrow"><span class="ggb-new">New</span> Going global &nbsp;/&nbsp; Weingartner Advisory\u2013House of Lions</p>
+        <h2 id="ggb-title">German precision. Indian <em>storytelling.</em></h2>
+        <p class="ggb-sub">Hey European brands, we are your smartest way into India, timed with the India\u2013EU trade deal.</p>
+      </div>
+      <span class="ggb-cta">Explore <span class="arr" aria-hidden="true">&#8599;</span></span>
+    </a>
+  </div>
+</section>
+
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sec-head">
@@ -469,6 +483,19 @@ def home():
     <div class="film-frame">
       <video id="film" src="assets/video/hol-movie.mp4" poster="assets/video/hol-movie-poster.jpg" preload="none" playsinline controls aria-label="The House of Lions brand film"></video>
       <button class="film-play" type="button" aria-label="Play the House of Lions film"><span aria-hidden="true"></span><b>Play the film</b><small>1 min 19 s, with sound</small></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="founder-title">
+  <div class="wrap grid founder">
+    <div class="f-photo">{photo("amit", 900, 1125, "Amit Shankar, founder of House of Lions")}</div>
+    <div class="f-text">
+      <p class="eyebrow">Founder</p>
+      <h2 id="founder-title" class="d-l">Amit Shankar</h2>
+      <blockquote>Turning your brand narrative into big-stage success is his craft and forte.</blockquote>
+      <p class="muted body-l">A master storyteller, he is a best-selling author and visiting faculty at top management and design institutes.</p>
+      <div><a class="link-arrow" href="about.html#mentors">Meet our mentors <span class="arr" aria-hidden="true">&#8599;</span></a></div>
     </div>
   </div>
 </section>
@@ -492,18 +519,6 @@ def home():
   </div>
 </section>
 
-<section class="section" aria-labelledby="founder-title">
-  <div class="wrap grid founder">
-    <div class="f-photo">{photo("amit", 900, 1125, "Amit Shankar, founder of House of Lions")}</div>
-    <div class="f-text">
-      <p class="eyebrow">Founder</p>
-      <h2 id="founder-title" class="d-l">Amit Shankar</h2>
-      <blockquote>Turning your brand narrative into big-stage success is his craft and forte.</blockquote>
-      <p class="muted body-l">A master storyteller, he is a best-selling author and visiting faculty at top management and design institutes.</p>
-      <div><a class="link-arrow" href="about.html#mentors">Meet our mentors <span class="arr" aria-hidden="true">&#8599;</span></a></div>
-    </div>
-  </div>
-</section>
 
 <section class="section" aria-labelledby="ins-title">
   <div class="wrap">

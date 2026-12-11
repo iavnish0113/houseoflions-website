@@ -907,3 +907,19 @@ a.feat:hover .feat-media img { transform: scale(1.04); }
 .partner .pt-bio { display: grid; gap: .9em; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
 @media (max-width: 900px) { .partners { grid-template-columns: 1fr; } .partner .pt-photo { max-width: 520px; } }
 .nav-links a { white-space: nowrap; }
+
+/* v8: homepage Going global banner */
+.gg-banner { padding-block: clamp(40px, 5vw, 72px) 0; }
+.ggb-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3vw, 48px); padding: clamp(24px, 3vw, 44px); border-radius: var(--radius); background: var(--sage); color: var(--ink); text-decoration: none; transition: background .4s var(--ease); }
+.ggb-card:hover { background: #DCCFB8; }
+.ggb-faces { display: flex; }
+.ggb-faces img { width: clamp(72px, 7vw, 108px); height: clamp(72px, 7vw, 108px); border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 3px solid var(--sage); }
+.ggb-faces img + img { margin-left: -22px; }
+.ggb-text { display: grid; gap: 10px; }
+.ggb-text h2 { font-size: clamp(32px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.015em; }
+.ggb-sub { color: var(--ink-2); font-size: 17px; max-width: 60ch; }
+.ggb-new { display: inline-block; background: var(--night); color: var(--ivory); padding: 3px 8px; border-radius: 99px; margin-right: 8px; letter-spacing: .12em; }
+.ggb-cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 99px; background: var(--night); color: var(--ivory); font-weight: 500; white-space: nowrap; }
+.ggb-card:hover .ggb-cta .arr { transform: translate(3px, -3px); }
+.ggb-cta .arr { transition: transform .35s var(--ease); }
+@media (max-width: 860px) { .ggb-card { grid-template-columns: 1fr; justify-items: start; } }
